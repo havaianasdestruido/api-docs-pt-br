@@ -1,41 +1,41 @@
-Get the most popular artists on Last.fm by country.
+Obtém os artistas mais populares no Last.fm por país.
 
-No authentication required.
+Não é necessária autenticação.
 
-## Parameters
-| Method | Type | Default | Required | Description 
+## Parâmetros
+| Método | Tipo | Padrão | Obrigatório | Descrição 
 | ------ | ---- | ------- | -------- | -----------
-| `country` | [string][string] | `none` | :white_check_mark: | A country name, as defined by the ISO 3166-1 country names standard.
-| `limit` | [number][number] | 50 | :negative_squared_cross_mark: | The number of results to fetch per page.
-| `page` | [number][number] | 1 | :negative_squared_cross_mark: | The page number to fetch.
-| `api_key` | [key][key] | `none` | :white_check_mark: | A Last.fm API key.
+| `country` | [string][string] | `none` | :white_check_mark: | Um nome de país, conforme definido pelo padrão de nomes de países ISO 3166-1.
+| `limit` | [number][number] | 50 | :negative_squared_cross_mark: | O número de resultados a buscar por página.
+| `page` | [number][number] | 1 | :negative_squared_cross_mark: | O número da página a buscar.
+| `api_key` | [key][key] | `none` | :white_check_mark: | Uma chave de API do Last.fm.
 
-## Responses
-Errors:
+## Respostas
+Erros:
 
-- 2 : Invalid service - This service does not exist
-- 3 : Invalid Method - No method with that name in this package
-- 4 : Authentication Failed - You do not have permissions to access the service
-- 5 : Invalid format - This service doesn't exist in that format
-- 6 : Invalid parameters - Your request is missing a required parameter
-- 7 : Invalid resource specified
-- 8 : Operation failed - Something else went wrong
-- 9 : Invalid session key - Please re-authenticate
-- 10 : Invalid API key - You must be granted a valid key by last.fm
-- 11 : Service Offline - This service is temporarily offline. Try again later.
-- 13 : Invalid method signature supplied
-- 16 : There was a temporary error processing your request. Please try again
-- 26 : Suspended API key - Access for your account has been suspended, please contact Last.fm
-- 29 : Rate limit exceeded - Your IP has made too many requests in a short period
+- 2 : Serviço inválido - Este serviço não existe
+- 3 : Método inválido - Nenhum método com esse nome neste pacote
+- 4 : Falha de autenticação - Você não tem permissões para acessar o serviço
+- 5 : Formato inválido - Este serviço não existe nesse formato
+- 6 : Parâmetros inválidos - Sua requisição está faltando um parâmetro obrigatório
+- 7 : Recurso inválido especificado
+- 8 : Falha na operação - Algo mais deu errado
+- 9 : Chave de sessão inválida - Por favor, autentique-se novamente
+- 10 : Chave de API inválida - Você deve obter uma chave válida do last.fm
+- 11 : Serviço offline - Este serviço está temporariamente offline. Tente novamente mais tarde.
+- 13 : Assinatura de método inválida fornecida
+- 16 : Houve um erro temporário ao processar sua requisição. Tente novamente
+- 26 : Chave de API suspensa - O acesso para sua conta foi suspenso, por favor contate o Last.fm
+- 29 : Limite de requisições excedido - Seu IP fez muitas requisições em um curto período
 
 !!! Warning
-    This API call returns 200 OK HTTP status codes even when the response contains an error.
+    Esta chamada de API retorna códigos de status HTTP 200 OK mesmo quando a resposta contém um erro.
 
-## Examples
+## Exemplos
 
-??? note "Example response"
+??? note "Exemplo de resposta"
 
-	| Parameter | Value         |
+	| Parâmetro | Valor         |
 	| --------- | ------------- |
 	| country   | Canada        |
 	| limit     | 10            |
@@ -353,7 +353,7 @@ Errors:
 	}
 	```
 
-??? warning "Example response of a country that doesn't exist"
+??? warning "Exemplo de resposta de um país que não existe"
     HTTP status: `200 OK`
 
     ```

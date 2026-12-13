@@ -51,17 +51,17 @@ Preserve sempre (regra geral), independentemente do arquivo:
 | `docs/index.md` | Geral / Visão geral | 1 | traduzido |
 | `docs/bugs.md` | Referência geral (comportamentos conhecidos) | 1 | traduzido |
 | `docs/codes.md` | Referência geral (códigos de erro) | 1 | traduzido |
-| `docs/auth/Desktop.md` | Autenticação | 2 | pendente |
-| `docs/auth/getSession.md` | Autenticação | 2 | pendente |
-| `docs/auth/getToken.md` | Autenticação | 2 | pendente |
-| `docs/auth/signature.md` | Autenticação | 2 | pendente |
-| `docs/album/getInfo.md` | Álbum | 2 | pendente |
-| `docs/album/getTags.md` | Álbum | 2 | pendente |
-| `docs/album/getTopTags.md` | Álbum | 2 | pendente |
-| `docs/album/search.md` | Álbum | 2 | pendente |
-| `docs/library/getArtists.md` | Biblioteca | 2 | pendente |
-| `docs/geo/getTopArtists.md` | Geográfico | 2 | pendente |
-| `docs/geo/getTopTracks.md` | Geográfico | 2 | pendente |
+| `docs/auth/Desktop.md` | Autenticação | 2 | traduzido |
+| `docs/auth/getSession.md` | Autenticação | 2 | vazio¹ |
+| `docs/auth/getToken.md` | Autenticação | 2 | traduzido |
+| `docs/auth/signature.md` | Autenticação | 2 | traduzido |
+| `docs/album/getInfo.md` | Álbum | 2 | traduzido |
+| `docs/album/getTags.md` | Álbum | 2 | traduzido |
+| `docs/album/getTopTags.md` | Álbum | 2 | traduzido |
+| `docs/album/search.md` | Álbum | 2 | traduzido |
+| `docs/library/getArtists.md` | Biblioteca | 2 | traduzido |
+| `docs/geo/getTopArtists.md` | Geográfico | 2 | traduzido |
+| `docs/geo/getTopTracks.md` | Geográfico | 2 | traduzido |
 | `docs/artist/getCorrection.md` | Artista | 3 | pendente |
 | `docs/artist/getInfo.md` | Artista | 3 | pendente |
 | `docs/artist/getSimilar.md` | Artista | 3 | pendente |
@@ -100,10 +100,12 @@ Preserve sempre (regra geral), independentemente do arquivo:
 | `docs/user/getWeeklyChartList.md` | Usuário | 5 | pendente |
 | `docs/user/getWeeklyTrackChart.md` | Usuário | 5 | pendente |
 
+> ¹ `docs/auth/getSession.md` está vazio (0 bytes) tanto neste fork quanto no repositório original upstream (`lastfm-docs/api-docs`), portanto não há conteúdo humano a traduzir nesta etapa. O arquivo foi mantido vazio de propósito e será preenchido quando o upstream receber conteúdo.
+
 ## Progresso por etapa
 
 - **Etapa 1 (atual):** README.md, mkdocs.yml, docs/index.md, docs/bugs.md, docs/codes.md — traduzidos.
-- **Etapa 2 (próxima):** Lote 2 (auth, album, library, geo).
+- **Etapa 2 (concluída):** Lote 2 (auth, album, library, geo) — traduzido; `docs/auth/getSession.md` está vazio no repositório original upstream (0 bytes), não havendo conteúdo a traduzir.
 - **Etapa 3:** Lote 3 (artist, chart).
 - **Etapa 4:** Lote 4 (track, tag).
 - **Etapa 5:** Lote 5 (user) + revisão global de todos os lotes.
