@@ -1,43 +1,43 @@
-Get the top tags for an album on Last.fm, ordered by popularity.
+Obtém as principais tags de um álbum no Last.fm, ordenadas por popularidade.
 
-No authentication required.
+Não é necessária autenticação.
 
-## Parameters
-| Method | Type | Default | Required | Description 
+## Parâmetros
+| Método | Tipo | Padrão | Obrigatório | Descrição
 | ------ | ---- | ------- | -------- | -----------
-| `artist` | [string][string] | `none` | :white_check_mark: \* | The artist which's album should be fetched.
-| `album` | [string][string] | `none` | :white_check_mark: \* | The album that should be fetched.
-| `mbid` | [string][string] | `none` | :negative_squared_cross_mark: | The album's MusicBrainz ID.
-| `autocorrect` | [number][number] | 0 | :negative_squared_cross_mark: | Automatically corrects any mistakes in the artist's name.
-| `api_key` | [key][key] | `none` | :white_check_mark: | A Last.fm API key.
+| `artist` | [string][string] | `none` | :white_check_mark: \* | O artista cujo álbum deve ser obtido.
+| `album` | [string][string] | `none` | :white_check_mark: \* | O álbum que deve ser obtido.
+| `mbid` | [string][string] | `none` | :negative_squared_cross_mark: | O ID do álbum no MusicBrainz.
+| `autocorrect` | [number][number] | 0 | :negative_squared_cross_mark: | Corrige automaticamente eventuais erros no nome do artista.
+| `api_key` | [key][key] | `none` | :white_check_mark: | Uma chave de API do Last.fm.
 
-\* Required unless you are using a MusicBrainz ID for the album.
+\* Obrigatório, a menos que você esteja usando o ID do álbum no MusicBrainz.
 
-## Responses
-Errors:
+## Respostas
+Erros:
 
-- 6 : Invalid parameters - Your request is missing a required parameter
-- 8 : Operation failed - Something else went wrong
-- 9 : Invalid session key - Please re-authenticate
-- 10 : Invalid API key - You must be granted a valid key by last.fm
-- 11 : Service Offline - This service is temporarily offline. Try again later.
-- 13 : Invalid method signature supplied
-- 16 : There was a temporary error processing your request. Please try again
-- 26 : Suspended API key - Access for your account has been suspended, please contact Last.fm
-- 29 : Rate limit exceeded - Your IP has made too many requests in a short period
+- 6 : Parâmetros inválidos — sua solicitação não contém um parâmetro obrigatório
+- 8 : Falha na operação — ocorreu outro erro
+- 9 : Chave de sessão inválida — autentique-se novamente
+- 10 : Chave de API inválida — você precisa obter uma chave válida do Last.fm
+- 11 : Serviço indisponível — este serviço está temporariamente fora do ar. Tente novamente mais tarde.
+- 13 : A assinatura do método fornecida é inválida
+- 16 : Ocorreu um erro temporário ao processar sua solicitação. Tente novamente
+- 26 : Chave de API suspensa — o acesso à sua conta foi suspenso. Entre em contato com o Last.fm
+- 29 : Limite de taxa excedido — seu IP fez muitas solicitações em um curto período
 
 !!! Warning
-    This API call returns 200 OK HTTP status codes even when the response contains an error.
+    Esta chamada da API retorna o status HTTP 200 OK mesmo quando a resposta contém um erro.
     
-## Attributes
+## Atributos
 
-count : A weighted count of how often the tag was applied, with a maximum of 100
+count: contagem ponderada de quantas vezes a tag foi aplicada, com valor máximo de 100
 
-## Examples
+## Exemplos
 
-??? note "Example response"
+??? note "Exemplo de resposta"
 
-    | Parameter | Value         |
+    | Parâmetro | Valor         |
     | --------- | ------------- |
     | artist    | Metallica     |
     | album     | Metallica     |
@@ -45,7 +45,7 @@ count : A weighted count of how often the tag was applied, with a maximum of 100
     | api_key   | YOUR_API_KEY  |
     | format    | json          |
 
-    HTTP status: `200 OK`
+    Status HTTP: `200 OK`
 
     ```
     https://ws.audioscrobbler.com/2.0/?method=album.getTopTags&artist=Metallica&album=Metallica&user=Burdayy&api_key=YOUR_API_KEY&format=json
@@ -69,8 +69,8 @@ count : A weighted count of how often the tag was applied, with a maximum of 100
 
     ```
 
-??? warning "Example response of an artist/album that doesnt exist"
-    HTTP status: `200 OK`
+??? warning "Exemplo de resposta para um artista/álbum inexistente"
+    Status HTTP: `200 OK`
 
     ```
     https://ws.audioscrobbler.com/2.0/?method=album.gettags&artist=ArtistThatDoesntExist&album=metallica&user=burdayy&api_key=YOUR_API_KEY&format=json
@@ -83,8 +83,8 @@ count : A weighted count of how often the tag was applied, with a maximum of 100
     }
     ```
 
-??? warning "Example response of an user that doesnt exist"
-    HTTP status: `200 OK`
+??? warning "Exemplo de resposta para um usuário inexistente"
+    Status HTTP: `200 OK`
 
     ```
     https://ws.audioscrobbler.com/2.0/?method=album.gettags&artist=metallica&album=metallica&user=UserThatDoesntExist&api_key=YOUR_API_KEY&format=json

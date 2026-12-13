@@ -1,12 +1,12 @@
-Signatures are an extra parameter you have to add to any API calls that use authentication.
+As assinaturas são um parâmetro adicional que você deve incluir em todas as chamadas da API que usam autenticação.
 
-They consist of almost all of your parameters together, in an alphabetical order and hashed as an MD5. They can be very difficult to get right the first time.
+Elas são formadas por quase todos os parâmetros da solicitação, concatenados em ordem alfabética e convertidos em um hash MD5. Pode ser difícil acertá-las na primeira tentativa.
 
-## Step by step: How to create a signature when getting a sessionkey
+## Passo a passo: como criar uma assinatura ao obter uma chave de sessão
 
-Here are the parameters we will be using for this example:
+Estes são os parâmetros usados neste exemplo:
 
-| Parameter | Value                |
+| Parâmetro | Valor                |
 |-----------|--------------------- |
 | method    | auth.getSession      |
 | api_key   | YOUR_API_KEY         |
@@ -15,11 +15,11 @@ Here are the parameters we will be using for this example:
 
 ---
 
-Gather all the parameters that you want to use in your API call.
+Reúna todos os parâmetros que deseja usar na chamada da API.
 
-Now order them alphabetically and make sure to exclude the `format` parameter.
+Agora, ordene-os alfabeticamente e exclua o parâmetro `format`.
 
-| Parameter | Value                |
+| Parâmetro | Valor                |
 |-----------|--------------------- |
 | api_key   | YOUR_API_KEY         |
 | method    | auth.getSession      |
@@ -27,7 +27,7 @@ Now order them alphabetically and make sure to exclude the `format` parameter.
 
 ---
 
-Now that you have this you need to make one long string of all the keys and values.
+Agora, concatene todas as chaves e seus valores em uma única string.
 
 ```
 api_keyYOUR_API_KEYmethodauth.getSessiontokenYOUR_REQUESTED_TOKEN
@@ -35,9 +35,9 @@ api_keyYOUR_API_KEYmethodauth.getSessiontokenYOUR_REQUESTED_TOKEN
 
 ---
 
-When you have this string, all you need to do is add the secret you got when creating your last.fm application. 
+Depois de montar essa string, basta adicionar o segredo obtido ao criar seu aplicativo do Last.fm.
 
-Make sure to add this secret without a key, just the value is enough. In this case our secret is `YOUR_SECRET`.
+Adicione esse segredo sem uma chave; somente o valor é necessário. Neste exemplo, o segredo é `YOUR_SECRET`.
 
 ```
 api_keyYOUR_API_KEYmethodauth.getSessiontokenYOUR_REQUESTED_TOKENYOUR_SECRET
@@ -45,9 +45,9 @@ api_keyYOUR_API_KEYmethodauth.getSessiontokenYOUR_REQUESTED_TOKENYOUR_SECRET
 
 ---
 
-Now, you need to convert has this to md5. Make sure you use UTF-8 encoding.
+Agora, calcule o hash MD5 dessa string. Use a codificação UTF-8.
 
-If you would encode the string above you should get the following value:
+Ao calcular o hash da string acima, você deve obter o seguinte valor:
 
 ```
 94539006DE89B3C6B3C030BB1E52B9C4
@@ -55,9 +55,9 @@ If you would encode the string above you should get the following value:
 
 ---
 
-Add this signature to your parameters, with the `api_sig` key. Your final parameters should now look like this:
+Adicione essa assinatura aos parâmetros usando a chave `api_sig`. Os parâmetros finais devem ficar assim:
 
-| Parameter | Value                            |
+| Parâmetro | Valor                            |
 |-----------|----------------------------------|
 | method    | auth.getSession                  |
 | api_key   | YOUR_API_KEY                     |
@@ -66,12 +66,12 @@ Add this signature to your parameters, with the `api_sig` key. Your final parame
 | api_sig   | 94539006DE89B3C6B3C030BB1E52B9C4 |
 
 
-??? note "Example call to track.love"
+??? note "Exemplo de chamada a track.love"
 
-    Note that for other endpoints, you will have to include every parameter (except format) in your signature. So, let's use track.love as an example.
-    A typical call to track.love will have the following parameters:
+    Observe que, para outros endpoints, você deverá incluir na assinatura todos os parâmetros, exceto `format`. Como exemplo, usaremos track.love.
+    Uma chamada típica a track.love terá os seguintes parâmetros:
 
-    | Parameter | Value                            |
+    | Parâmetro | Valor                            |
     |-----------|----------------------------------|
     | artist    | KITANO REM                       |
     | track     | RAINSICK                         |
@@ -80,9 +80,9 @@ Add this signature to your parameters, with the `api_sig` key. Your final parame
     | sk        | YOUR_SESSION_KEY                 |
     | format    | json                             |
 
-    This means that we get the following parameters for generating the api_sig:
+    Isso significa que os seguintes parâmetros serão usados para gerar `api_sig`:
     
-    | Parameter | Value                            |
+    | Parâmetro | Valor                            |
     |-----------|----------------------------------|
     | method    | track.love                       |
     | artist    | KITANO REM                       |
@@ -90,29 +90,29 @@ Add this signature to your parameters, with the `api_sig` key. Your final parame
     | api_key   | YOUR_API_KEY                     |
     | sk        | YOUR_SESSION_KEY                 |
     
-    This has to be sorted alphabetically, and secret key added:
+    Eles devem ser ordenados alfabeticamente, e a chave secreta deve ser adicionada:
     
     ```
     api_keyYOUR_API_KEYartistKITANO REMmethodtrack.loveskYOUR_SESSION_KEYtrackRAINSICKYOUR_SECRET
     ```
     
-    Note that the values are not url encoded. Use standard UTF-8 encoding.
+    Observe que os valores não estão codificados para URL. Use a codificação UTF-8 padrão.
     
-    The md5 of this should be:
+    O hash MD5 disso deve ser:
     
     ```
     800B8884B00C9343D1D425ED271E0F42
     ```
     
-    Then the full post request body must be encoded like a GET url querystring:
+    Em seguida, o corpo completo da solicitação POST deve ser codificado como uma query string de URL GET:
     
     ```
     method=track.love&api_key=YOUR_API_KEY&artist=KITANO%20REM&track=RAINSICK&api_sig=800B8884B00C9343D1D425ED271E0F42&sk=YOUR_SESSION_KEY&format=json
     ```
 
-## Code example: C\#
+## Exemplo de código: C\#
 
-It might be helpful to see an actual implementation, so here is an example that is used in [.fmbot](https://github.com/fmbot-discord/fmbot) for calls that need a signature.
+Para ver uma implementação real, segue um exemplo usado no [.fmbot](https://github.com/fmbot-discord/fmbot) em chamadas que exigem uma assinatura.
 
 ```csharp
 
@@ -134,7 +134,7 @@ if (generateSignature)
 }
 ```
 
-Function that creates MD5 hash:
+Função que cria o hash MD5:
 
 ```csharp
 private static string CreateMd5(string input)
