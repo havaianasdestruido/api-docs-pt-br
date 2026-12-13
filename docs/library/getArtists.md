@@ -1,32 +1,32 @@
-A paginated list of all the artists in a user's library, with play counts and tag counts.
+Uma lista paginada de todos os artistas na biblioteca de um usuário, com contagens de reproduções (playcount) e de tags (tagcount).
 
-No authentication required.
+Não requer autenticação.
 
-## Parameters
-| Method | Type | Default | Required | Description 
+## Parâmetros
+| Parâmetro | Tipo | Padrão | Obrigatório | Descrição 
 | ------ | ---- | ------- | -------- | -----------
-| `user` | [string][string] | `none` | :white_check_mark: | The user whose library you want to fetch.
-| `limit` | [number][number] | 50  | :negative_squared_cross_mark: | The number of results to fetch per page. Maximum 2000.
-| `page` | [number][number] | 1 | :negative_squared_cross_mark: | The page number to fetch.
-| `api_key` | [key][key] | `none` | :white_check_mark: | A Last.fm API key.
+| `user` | [string][string] | `none` | :white_check_mark: | O usuário cuja biblioteca você quer obter.
+| `limit` | [number][number] | 50  | :negative_squared_cross_mark: | O número de resultados a obter por página. Máximo de 2000.
+| `page` | [number][number] | 1 | :negative_squared_cross_mark: | O número da página a obter.
+| `api_key` | [key][key] | `none` | :white_check_mark: | Uma chave de API do Last.fm.
 
-## Responses
-Errors:
+## Respostas
+Erros:
 
-- 6 : Invalid parameters - Your request was either missing a required parameter, the parameter was not found, or had 0 results
-- 8 : Operation failed - Something else went wrong  
-- 9 : Invalid session key - Please re-authenticate  
-- 10 : Invalid API key - You must be granted a valid key by last.fm  
-- 11 : Service Offline - This service is temporarily offline. Try again later.  
-- 13 : Invalid method signature supplied  
-- 16 : There was a temporary error processing your request. Please try again  
-- 26 : Suspended API key - Access for your account has been suspended, please contact Last.fm  
-- 29 : Rate limit exceeded - Your IP has made too many requests in a short period  
+- 6 : Parâmetros inválidos - Sua requisição não tinha um parâmetro obrigatório, o parâmetro não foi encontrado ou o resultado teve 0 itens
+- 8 : Operação falhou - Algo mais deu errado  
+- 9 : Chave de sessão inválida - Autentique-se novamente  
+- 10 : Chave de API inválida - Você precisa receber uma chave válida do last.fm  
+- 11 : Serviço offline - Este serviço está temporariamente offline. Tente novamente mais tarde.  
+- 13 : Assinatura de método inválida fornecida  
+- 16 : Ocorreu um erro temporário ao processar sua requisição. Tente novamente  
+- 26 : Chave de API suspensa - O acesso da sua conta foi suspenso; entre em contato com o Last.fm  
+- 29 : Limite de requisições excedido - Seu IP fez muitas requisições em um curto período  
 
-## Examples
-??? note "Example response"
+## Exemplos
+??? note "Exemplo de resposta"
 
-    | Parameter | Value        |
+    | Parâmetro | Valor        |
     | --------- | ------------ |
     | user      | aidan-       |
     | limit     | 2            |
@@ -117,7 +117,7 @@ Errors:
     ```
 
 !!! warning
-    To use parameters: `from` and `to`, you must declare **both** of them otherwise it will be treated with no start or end date
+    Para usar os parâmetros `from` e `to`, você deve declarar **ambos**; caso contrário, a requisição será tratada sem data de início nem de fim
 
 [string]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String
 [number]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number
