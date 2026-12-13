@@ -1,5 +1,5 @@
-site_name: Unofficial Last.fm API docs
-site_description: Unofficial documentation for the Last.fm API
+site_name: Documentação não oficial da API do Last.fm
+site_description: Documentação não oficial da API do Last.fm
 
 repo_url: https://github.com/lastfm-docs/api-docs
 repo_name: lastfm-docs/api-docs
@@ -20,7 +20,7 @@ theme:
       accent: indigo
       toggle:
         icon: material/toggle-switch-off-outline
-        name: Switch to dark mode
+        name: Mudar para o modo escuro
 
     # Dark mode
     - media: "(prefers-color-scheme: dark)"
@@ -29,7 +29,7 @@ theme:
       accent: blue
       toggle:
         icon: material/toggle-switch
-        name: Switch to light mode
+        name: Mudar para o modo claro
 markdown_extensions:
   - admonition
   - pymdownx.details

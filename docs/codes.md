@@ -1,11 +1,11 @@
-# Error Codes
+# Códigos de Erro
 
-## Last.fm Error Codes
+## Códigos de Erro do Last.fm
 
-In addition to return [HTTP Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) along with every response from the Last.fm API, failed responses include errors. [Last.fm often does not return HTTP Status Codes that accurately reflect the state of your request](https://lastfm-docs.github.io/api-docs/bugs/#status-codes).
-This page provides a comprehensive list of error codes returned by Last.fm, along with a short description of them.
+Além dos [Códigos de Status HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) retornados junto com cada resposta da API do Last.fm, as respostas com falha incluem erros. [O Last.fm frequentemente não retorna códigos de status HTTP que reflitam com precisão o estado da sua requisição](https://lastfm-docs.github.io/api-docs/bugs/#status-codes).
+Esta página fornece uma lista abrangente dos códigos de erro retornados pelo Last.fm, junto com uma breve descrição de cada um.
 
-??? warning "Example response of an error"
+??? warning "Exemplo de resposta de um erro"
 
     HTTP status: `404 NOT FOUND`
     ```json
@@ -15,130 +15,130 @@ This page provides a comprehensive list of error codes returned by Last.fm, alon
     }
     ```
 
-## HTTP Status Codes Forewarning
+## Aviso sobre os Códigos de Status HTTP
 
 !!! warning 
-    Some API calls return HTTP 200 OK status codes even when the response contains an error. For this reason make sure to check your response payload to validate it.
+    Algumas chamadas de API retornam códigos de status HTTP 200 OK mesmo quando a resposta contém um erro. Por esse motivo, certifique-se de verificar o conteúdo da resposta para validá-la.
 
 ---
 
-### Last.fm Error Code 2: Service offline/service Unavailable
+### Código de Erro 2 do Last.fm: Serviço offline/serviço indisponível
 
-This error usually emits when Last.fm is having server issues. However this may also happen because of a malformed request with invalid endpoints.
+Este erro geralmente é emitido quando o Last.fm está com problemas no servidor. No entanto, também pode ocorrer devido a uma requisição malformada com endpoints inválidos.
 
-### Last.fm Error Code 3: Invalid Method
+### Código de Erro 3 do Last.fm: Método Inválido
 
-This error emits when a request is made to an endpoint with a method that does not exist. For example, `artist.getSomeData`. While the endpoint you're making a request to might be perfectly valid, a malformed method name will prevent Last.fm from returning the data you want. For a comprehensive list of every method, refer to the API docs on this site.
+Este erro é emitido quando uma requisição é feita a um endpoint com um método que não existe. Por exemplo, `artist.getSomeData`. Embora o endpoint para o qual você está fazendo a requisição possa ser perfeitamente válido, um nome de método malformado impedirá o Last.fm de retornar os dados desejados. Para uma lista completa de todos os métodos, consulte a documentação da API neste site.
 
-### Last.fm Error Code 4: Authentication Failed
+### Código de Erro 4 do Last.fm: Falha na Autenticação
 
-This error emits when a request is made signed with a session token that has been generated for an account that has revoked access to your application.
+Este erro é emitido quando uma requisição é feita assinada com um token de sessão que foi gerado para uma conta que revogou o acesso à sua aplicação.
 
-### Last.fm Error Code 5: Invalid Response Format
+### Código de Erro 5 do Last.fm: Formato de Resposta Inválido
 
-A `format` parameter is necessary in addition to the documented parameters, this may either have a value of `XML` or `JSON` (case insensitive). Requesting data in another format will emit this error. Some methods do support more than these 2 formats, the methods that do have their formats listed in this documentation.
+Um parâmetro `format` é necessário além dos parâmetros documentados. Este pode ter o valor `XML` ou `JSON` (sem distinção entre maiúsculas e minúsculas). Solicitar dados em outro formato emitirá este erro. Alguns métodos suportam mais do que esses 2 formatos; os métodos que os suportam têm seus formatos listados nesta documentação.
 
-### Last.fm Error Code 6: Parameter Error
+### Código de Erro 6 do Last.fm: Erro de Parâmetro
 
-The Last.fm API returns this error code in response to multiple types of failed request. This error can occur because:
+A API do Last.fm retorna este código de erro em resposta a múltiplos tipos de requisição com falha. Este erro pode ocorrer porque:
 
-- Your search returned no results
-- Your request used an invalid parameter
-- Your request has a parameter with an invalid value (for example, an invalid type)
-- The requested resource is not available
+- Sua pesquisa não retornou resultados
+- Sua requisição utilizou um parâmetro inválido
+- Sua requisição possui um parâmetro com valor inválido (por exemplo, um tipo inválido)
+- O recurso solicitado não está disponível
 
-### Last.fm Error Code 7: Invalid Resource Specified
+### Código de Erro 7 do Last.fm: Recurso Inválido Especificado
 
-This error emits when a method requests data from a resource that does not exist, for example, an artist or album that cannot have the data you requested. This might be due to using a method that is not valid on an endpoint despite being documented.
+Este erro é emitido quando um método solicita dados de um recurso que não existe; por exemplo, um artista ou álbum que não pode ter os dados que você solicitou. Isso pode ocorrer ao utilizar um método que não é válido para um endpoint, mesmo estando documentado.
 
-### Last.fm Error Code 8: Generic Error
+### Código de Erro 8 do Last.fm: Erro Genérico
 
-This error is emitted when something unexpected causes your request to fail but unfortunately Last.fm can't quite tell you what. This is a generic error. This is similar to [HTTP Error 500](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500).
+Este erro é emitido quando algo inesperado causa falha na sua requisição, mas infelizmente o Last.fm não consegue informar exatamente o quê. Este é um erro genérico, semelhante ao [Erro HTTP 500](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500).
 
-### Last.fm Error Code 9: Invalid Session Token
+### Código de Erro 9 do Last.fm: Token de Sessão Inválido
 
-This error emits when a request tries to authenticate with an invalid session key, or similar missing/malformed parameters. For a guide to auth and signing your calls, refer to [this part](https://lastfm-docs.github.io/api-docs/auth/signature/) of the site. Make sure that your session key is hashed using UTF-8 encoding in addition to MD54
+Este erro é emitido quando uma requisição tenta se autenticar com uma chave de sessão inválida, ou quando há parâmetros ausentes ou malformados semelhantes. Para um guia sobre autenticação e assinatura das suas chamadas, consulte [esta parte](https://lastfm-docs.github.io/api-docs/auth/signature/) do site. Certifique-se de que sua chave de sessão está codificada em UTF-8 além de MD5.
 
-### Last.fm Error Code 10: Invalid API Token
+### Código de Erro 10 do Last.fm: Token de API Inválido
 
-This error reflects that your request was signed with an api key that is not valid. A valid API key can be generated [here](https://www.last.fm/api/account/create).
+Este erro indica que sua requisição foi assinada com uma chave de API que não é válida. Uma chave de API válida pode ser gerada [aqui](https://www.last.fm/api/account/create).
 
-### Last.fm Error Code 11: Service Offline
+### Código de Erro 11 do Last.fm: Serviço Offline
 
-Last.fm is often down and you might encounter this error when a certain part of their backend is offline. Updated for the status of Last.fm's service can be found [on this Twitter account](https://twitter.com/lastfmstatus).
+O Last.fm frequentemente fica fora do ar e você pode encontrar este erro quando uma determinada parte do backend está offline. Atualizações sobre o status do serviço do Last.fm podem ser encontradas [nesta conta do Twitter](https://twitter.com/lastfmstatus).
 
-### Last.fm Error Code 13: Invalid Method Signature In Request Header
+### Código de Erro 13 do Last.fm: Assinatura de Método Inválida no Cabeçalho da Requisição
 
-This error signifies a malformed header, more specifically, one that hasn't been signed right.
+Este erro indica um cabeçalho malformado, mais especificamente, um que não foi assinado corretamente.
 
-### Last.fm Error Code 16: A Temporary Error Occurred
+### Código de Erro 16 do Last.fm: Ocorreu um Erro Temporário
 
-This is another generic error similar to Last.fm error code 8, however this code implies that this request can be made again and will most likely be successful, this error usually occurs due to backend errors.
+Este é outro erro genérico, semelhante ao código de erro 8 do Last.fm, porém este código indica que a requisição pode ser feita novamente e provavelmente será bem-sucedida. Este erro geralmente ocorre devido a erros no backend.
 
-### Last.fm Error Code 17: Login Required
+### Código de Erro 17 do Last.fm: Login Necessário
 
-This error occurs when a request is made to a method on the `user` endpoint, but the user doesn't have their profile privacy set to public.
+Este erro ocorre quando uma requisição é feita a um método no endpoint `user`, mas o usuário não configurou a privacidade do seu perfil como pública.
 
-### Last.fm Error Code 26: Your API key has been banned
+### Código de Erro 26 do Last.fm: Sua chave de API foi banida
 
-If you hit this error, your API key has been revoked. This can occur due to a plethora of reasons, most likely a violation of Last.fm's ratelimits multiple times, or a violation of their terms of service in general. To further clarify on why you were banned, contact Last.fm support.
+Se você receber este erro, sua chave de API foi revogada. Isso pode ocorrer por diversos motivos, sendo o mais provável uma violação repetida dos limites de taxa do Last.fm, ou uma violação geral dos seus termos de serviço. Para esclarecer o motivo do banimento, entre em contato com o suporte do Last.fm.
 
-### Last.fm Error Code 29: Rate Limit Exceeded
+### Código de Erro 29 do Last.fm: Limite de Taxa Excedido
 
-Your IP has made too many requests in a short period. To prevent API abuse, Last.fm returns a [HTTP 429 Error](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) and blocks your requests. Implementing throttling might be a fair consideration.
+Seu IP fez muitas requisições em um curto período. Para evitar abuso da API, o Last.fm retorna um [Erro HTTP 429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) e bloqueia suas requisições. Implementar controle de taxa pode ser uma consideração razoável.
 
-## HTTP Status Codes
+## Códigos de Status HTTP
 
-HTTP status codes returned in response headers are often useful for troubleshooting, however the Last.fm API is not held up to any standards. ****Make sure to check your response in addition to validating your requests using HTTP headers****.
+Os códigos de status HTTP retornados nos cabeçalhos de resposta são frequentemente úteis para solução de problemas; no entanto, a API do Last.fm não segue nenhum padrão. ****Certifique-se de verificar sua resposta além de validar suas requisições usando cabeçalhos HTTP****.
 
-This part of this page **does not** document every HTTP error code. You can find a comprehensive guide [here](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status).
+Esta parte da página **não** documenta todos os códigos de erro HTTP. Você pode encontrar um guia completo [aqui](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status).
 
-This is meant to be a refernce for the most common HTTP codes returned by the Last.fm API
+Esta seção serve como referência para os códigos HTTP mais comuns retornados pela API do Last.fm.
 
-A general reference:-
+Uma referência geral:
 
-- 1\*\* Codes : Informational responses
-- 2\*\* Codes : Successful responses
-- 3\*\* Codes : Redirects
-- 4\*\* Codes : Client side errors
-- 5\*\* Codes : Server side errors
+- 1\*\* Códigos: Respostas informativas
+- 2\*\* Códigos: Respostas de sucesso
+- 3\*\* Códigos: Redirecionamentos
+- 4\*\* Códigos: Erros do lado do cliente
+- 5\*\* Códigos: Erros do lado do servidor
 
-### HTTP Status Code 200: Success
+### Código de Status HTTP 200: Sucesso
 
-The HTTP 200 OK success status response code indicates that the request has succeeded. A 200 response is cacheable by default.
-The meaning of a success depends on the HTTP request method:
+O código de resposta de sucesso HTTP 200 OK indica que a requisição foi bem-sucedida. Uma resposta 200 é cacheável por padrão.
+O significado de um sucesso depende do método de requisição HTTP:
 
-- GET: The resource has been fetched and is transmitted in the message body.
-- HEAD: The entity headers are in the message body.
-- POST: The resource describing the result of the action is transmitted in the message body.
-- TRACE: The message body contains the request message as received by the server.
+- GET: O recurso foi obtido e transmitido no corpo da mensagem.
+- HEAD: Os cabeçalhos da entidade estão no corpo da mensagem.
+- POST: O recurso que descreve o resultado da ação é transmitido no corpo da mensagem.
+- TRACE: O corpo da mensagem contém a mensagem de requisição conforme recebida pelo servidor.
 
-The successful result of a PUT or a DELETE is often not a 200 OK but a 204 No Content (or a 201 Created when the resource is uploaded for the first time).
+O resultado bem-sucedido de um PUT ou DELETE geralmente não é um 200 OK, mas um 204 No Content (ou um 201 Created quando o recurso é enviado pela primeira vez).
 
-### HTTP Status Code 400: Bad Request
+### Código de Status HTTP 400: Requisição Inválida
 
-The HyperText Transfer Protocol (HTTP) 400 Bad Request response status code indicates that the server cannot or will not process the request due to something that is perceived to be a client error (e.g., malformed request syntax, invalid request message framing, or deceptive request routing).
+O código de resposta HTTP 400 Bad Request indica que o servidor não pode ou não irá processar a requisição devido a algo que é percebido como um erro do cliente (por exemplo, sintaxe de requisição malformada, enquadramento de mensagem de requisição inválido ou roteamento de requisição enganoso).
 
-### HTTP Status Code 403: Forbidden
+### Código de Status HTTP 403: Proibido
 
-The HTTP 403 Forbidden client error status response code indicates that the server understood the request but refuses to authorize it.
+O código de resposta de erro do cliente HTTP 403 Forbidden indica que o servidor entendeu a requisição, mas se recusa a autorizá-la.
 
-### HTTP Status Code 404: Not Found
+### Código de Status HTTP 404: Não Encontrado
 
-The HTTP 404 Not Found client error response code indicates that the server can't find the requested resource. Links that lead to a 404 page are often called broken or dead links and can be subject to link rot.
+O código de resposta de erro do cliente HTTP 404 Not Found indica que o servidor não consegue encontrar o recurso solicitado. Links que levam a uma página 404 são frequentemente chamados de links quebrados ou mortos e podem ser alvo de deterioração de links.
 
-A 404 status code does not indicate whether the resource is temporarily or permanently missing. But if a resource is permanently removed, a 410 (Gone) should be used instead of a 404 status.
+Um código de status 404 não indica se o recurso está temporária ou permanentemente ausente. Mas se um recurso for removido permanentemente, um 410 (Gone) deve ser usado em vez de um código de status 404.
 
-### HTTP Status Code 429: Too Many Requests
+### Código de Status HTTP 429: Muitas Requisições
 
-The HTTP 429 Too Many Requests response status code indicates the user has sent too many requests in a given amount of time ("rate limiting").
+O código de resposta HTTP 429 Too Many Requests indica que o usuário enviou muitas requisições em um determinado período de tempo ("limitação de taxa").
 
-A Retry-After header might be included to this response indicating how long to wait before making a new request.
+Um cabeçalho Retry-After pode ser incluído nesta resposta indicando quanto tempo esperar antes de fazer uma nova requisição.
 
-### HTTP Status Code 500: Internal Server Error
+### Código de Status HTTP 500: Erro Interno do Servidor
 
-The HyperText Transfer Protocol (HTTP) 500 Internal Server Error server error response code indicates that the server encountered an unexpected condition that prevented it from fulfilling the request.
+O código de resposta HTTP 500 Internal Server Error indica que o servidor encontrou uma condição inesperada que o impediu de atender à requisição.
 
-This error response is a generic "catch-all" response. Usually, this indicates the server cannot find a better 5xx error code to response. Sometimes, server administrators log error responses like the 500 status code with more details about the request to prevent the error from happening again in the future.
+Esta resposta de erro é uma resposta genérica de "captura geral". Geralmente indica que o servidor não consegue encontrar um código de erro 5xx melhor para retornar. Às vezes, os administradores do servidor registram respostas de erro como o código de status 500 com mais detalhes sobre a requisição para evitar que o erro ocorra novamente no futuro.
 
-##### The Mozilla Docs have been referenced in the last section of this page
+##### A documentação da Mozilla foi utilizada como referência na última seção desta página.

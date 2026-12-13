@@ -1,36 +1,35 @@
 # Bugs
-The last.fm API is by no means updated or maintained regularly, due to this, responses are often riddled with inconsistency and is not up to standards. This page aims to document these bugs, and similar instances of malformed responses and be a reference for developers trying to make last.fm apps and tools.
+A API do Last.fm de forma alguma é atualizada ou mantida regularmente; por causa disso, as respostas são frequentemente repletas de inconsistências e não estão em conformidade com os padrões. Esta página tem como objetivo documentar esses bugs e casos semelhantes de respostas malformadas, servindo como referência para desenvolvedores que estão criando aplicativos e ferramentas para o Last.fm.
 
-Every part of this page documents a different case and can be linked to individually to help make helping newcomers feasible.
+Cada seção desta página documenta um caso diferente e pode ser linkada individualmente para facilitar o auxílio a novos desenvolvedores.
 
 ## Status Codes
-Last.fm has a few bugs to iron out with its return headers, one of these causes the API to return inaccurate HTTP response codes in the return header. Some requests do not return the requested resource but still emit a HTTP 200 OK code.
-The `getTopTags` method for example, returns an empty array as a response if the resource has no tags, but still emits an OK in the response header. 
-To prevent your apps breaking, all responses must be checked as just relying on return headers is not enough to validate your response.
+O Last.fm tem alguns bugs a resolver com seus cabeçalhos de retorno. Um deles faz com que a API retorne códigos de resposta HTTP imprecisos no cabeçalho de retorno. Algumas requisições não retornam o recurso solicitado, mas ainda assim emitem um código HTTP 200 OK.
+O método `getTopTags`, por exemplo, retorna um array vazio como resposta se o recurso não tiver tags, mas ainda emite um OK no cabeçalho da resposta.
+Para evitar problemas na sua aplicação, todas as respostas devem ser verificadas, pois confiar apenas nos cabeçalhos de retorno não é suficiente para validar a resposta.
 
-Methods that currently exhibit this behaviour
+Métodos que atualmente apresentam esse comportamento:
 - track.getTopTags
 - album.getTopTags
 - artist.getTopTags
 
 ## Attribute Fields
-As per [this page](https://www.last.fm/api/rest) in the official documentation, last.fm serves its JSON responses as converted XML responses, this is done automatically and leads to mistructed JSON, the most common occurrence with this is the presence of fields in the form of attributes to JSON objects, these are attached to JSON objects and can be accessed by looking through the JSON using the title as the property name.
+Conforme [esta página](https://www.last.fm/api/rest) na documentação oficial, o Last.fm serve suas respostas JSON como respostas XML convertidas automaticamente, o que leva a um JSON mal estruturado. A ocorrência mais comum disso é a presença de campos na forma de atributos anexados a objetos JSON. Esses atributos podem ser acessados utilizando o título como nome da propriedade.
 
-For example the [user.getInfo](https://lastfm-docs.github.io/api-docs/user/getInfo/) method has a nested JSON objected (`registered`) that includes information about when a user account was created. This includes a text
- field named "#text", this property can be accessed by using the title of the value (`#text`) as a key.
+Por exemplo, o método [user.getInfo](https://lastfm-docs.github.io/api-docs/user/getInfo/) possui um objeto JSON aninhado (`registered`) que inclui informações sobre quando a conta do usuário foi criada. Este inclui um campo de texto chamado "#text". Essa propriedade pode ser acessada usando o título do valor (`#text`) como chave.
 ```
 + registered["#text"]
 - registered.text
 ```
 
-Similarly @attr fields can be accessed by using `"@attr"` as a key.
+Da mesma forma, campos @attr podem ser acessados usando `"@attr"` como chave.
 
 ## Mistitled Fields
-The official documentation has schemas that reflect some fields to have data they do not. For example, the `getTopArtists` methods when called upon the `geo` endpoint should return a field for the number of listeners that the artist has in the requested country. This field is missing in the response and is replaced by a `listeners` field that reflects an artist's global listener count, not their listeners in that country as it should.
+A documentação oficial possui schemas que refletem alguns campos com dados diferentes dos reais. Por exemplo, o método `getTopArtists` quando chamado no endpoint `geo` deveria retornar um campo com o número de ouvintes que o artista possui no país solicitado. Esse campo está ausente na resposta e é substituído por um campo `listeners` que reflete a contagem global de ouvintes do artista, e não os ouvintes daquele país, como deveria ser.
 
-Similarly certain fields containing time information are often titled differently in the documented schemas, in actuality, they are placed in a "uts" field. UTS is an abbrevation for UNIX Timestamp, this is not a common title for it.
+Da mesma forma, certos campos que contêm informações de tempo são frequentemente nomeados de maneira diferente nos schemas documentados; na realidade, eles são colocados em um campo "uts". UTS é uma abreviação de UNIX Timestamp, o que não é um nome comum para isso.
 
-## Random results
-The API has a rare bug where it will sometimes return data like recent tracks from a completely different user. This behavior is also seen on the website. This usually only happens once, and the next result will actually for the user you requested.
+## Resultados aleatórios
+A API possui um bug raro no qual às vezes retorna dados como faixas recentes de um usuário completamente diferente. Esse comportamento também é observado no site. Geralmente isso acontece apenas uma vez, e o resultado seguinte será, de fato, do usuário que você solicitou.
 
-This might mess with any playcount caching mechanisms you have, so keep that in mind.
+Isso pode interferir em quaisquer mecanismos de cache de contagem de reproduções que você possua, portanto tenha isso em mente.

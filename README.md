@@ -1,26 +1,26 @@
-# Unofficial last.fm API documentation
+# Documentação não oficial da API do Last.fm
 
-This is a community initiative by members of the last.fm Discord to create better documentation for the last.fm API. Anyone is welcome to join and help create better documentation.
+Esta é uma iniciativa da comunidade, criada por membros do Discord do Last.fm, para produzir uma documentação melhor da API do Last.fm. Qualquer pessoa é bem-vinda para participar e ajudar a criar uma documentação de qualidade.
 
-## Running the project locally
+## Executando o projeto localmente
 
-To edit the documentation:
+Para editar a documentação:
 
-1. Install mkdocs: https://www.mkdocs.org/
+1. Instale o mkdocs: https://www.mkdocs.org/
 
-2. Install mkdocs-material: https://squidfunk.github.io/mkdocs-material/getting-started/
+2. Instale o mkdocs-material: https://squidfunk.github.io/mkdocs-material/getting-started/
 
-3. Clone the repo
+3. Clone o repositório
 
-4. See a live preview using `mkdocs serve`
+4. Visualize uma prévia ao vivo com `mkdocs serve`
 
-5. Deploy using `mkdocs gh-deploy`
+5. Faça o deploy com `mkdocs gh-deploy`
 
 
-## Updating your local installation (Windows)
+## Atualizando a instalação local (Windows)
 
-1. Pip (as admin!): `python -m pip install -U pip`
+1. Pip (como administrador!): `python -m pip install -U pip`
 
-2. Upgrade mkdocs: `pip install -U mkdocs`
+2. Atualize o mkdocs: `pip install -U mkdocs`
 
-3. Update mkdocs-material: `pip install --upgrade mkdocs-material`
+3. Atualize o mkdocs-material: `pip install --upgrade mkdocs-material`
