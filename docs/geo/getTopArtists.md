@@ -1,48 +1,48 @@
-Get the most popular artists on Last.fm by country.
+Obtenha os artistas mais populares no Last.fm por país.
 
-No authentication required.
+Não requer autenticação.
 
-## Parameters
-| Method | Type | Default | Required | Description 
+## Parâmetros
+| Parâmetro | Tipo | Padrão | Obrigatório | Descrição
 | ------ | ---- | ------- | -------- | -----------
-| `country` | [string][string] | `none` | :white_check_mark: | A country name, as defined by the ISO 3166-1 country names standard.
-| `limit` | [number][number] | 50 | :negative_squared_cross_mark: | The number of results to fetch per page.
-| `page` | [number][number] | 1 | :negative_squared_cross_mark: | The page number to fetch.
-| `api_key` | [key][key] | `none` | :white_check_mark: | A Last.fm API key.
+| `country` | [string][string] | `none` | :white_check_mark: | O nome de um país, conforme definido pelo padrão de nomes de países ISO 3166-1.
+| `limit` | [number][number] | 50 | :negative_squared_cross_mark: | O número de resultados a obter por página.
+| `page` | [number][number] | 1 | :negative_squared_cross_mark: | O número da página a obter.
+| `api_key` | [key][key] | `none` | :white_check_mark: | Uma chave de API do Last.fm.
 
-## Responses
-Errors:
+## Respostas
+Erros:
 
-- 2 : Invalid service - This service does not exist
-- 3 : Invalid Method - No method with that name in this package
-- 4 : Authentication Failed - You do not have permissions to access the service
-- 5 : Invalid format - This service doesn't exist in that format
-- 6 : Invalid parameters - Your request is missing a required parameter
-- 7 : Invalid resource specified
-- 8 : Operation failed - Something else went wrong
-- 9 : Invalid session key - Please re-authenticate
-- 10 : Invalid API key - You must be granted a valid key by last.fm
-- 11 : Service Offline - This service is temporarily offline. Try again later.
-- 13 : Invalid method signature supplied
-- 16 : There was a temporary error processing your request. Please try again
-- 26 : Suspended API key - Access for your account has been suspended, please contact Last.fm
-- 29 : Rate limit exceeded - Your IP has made too many requests in a short period
+- 2 : Serviço inválido — este serviço não existe
+- 3 : Método inválido — não há nenhum método com esse nome neste pacote
+- 4 : Falha na autenticação — você não tem permissão para acessar o serviço
+- 5 : Formato inválido — este serviço não existe nesse formato
+- 6 : Parâmetros inválidos — falta um parâmetro obrigatório na solicitação
+- 7 : Recurso especificado inválido
+- 8 : Falha na operação — ocorreu outro problema
+- 9 : Chave de sessão inválida — autentique-se novamente
+- 10 : Chave de API inválida — você precisa obter uma chave válida do Last.fm
+- 11 : Serviço indisponível — este serviço está temporariamente fora do ar. Tente novamente mais tarde.
+- 13 : A assinatura de método fornecida é inválida
+- 16 : Ocorreu um erro temporário ao processar sua solicitação. Tente novamente
+- 26 : Chave de API suspensa — o acesso da sua conta foi suspenso; entre em contato com o Last.fm
+- 29 : Limite de taxa excedido — seu endereço IP fez solicitações demais em um curto período
 
-!!! Warning
-    This API call returns 200 OK HTTP status codes even when the response contains an error.
+!!! warning "Aviso"
+    Esta chamada da API retorna o código de status HTTP 200 OK mesmo quando a resposta contém um erro.
 
-## Examples
+## Exemplos
 
-??? note "Example response"
+??? note "Exemplo de resposta"
 
-	| Parameter | Value         |
+	| Parâmetro | Valor         |
 	| --------- | ------------- |
 	| country   | Canada        |
 	| limit     | 10            |
 	| api_key   | YOUR_API_KEY  |
 	| format    | json          |
 
-	HTTP status: `200 OK`
+	Status HTTP: `200 OK`
 
 	```
 	https://ws.audioscrobbler.com/2.0/?method=geo.getTopArtists&country=Canada&limit=10&api_key=YOUR_API_KEY&format=json
@@ -353,8 +353,8 @@ Errors:
 	}
 	```
 
-??? warning "Example response of a country that doesn't exist"
-    HTTP status: `200 OK`
+??? warning "Exemplo de resposta para um país inexistente"
+    Status HTTP: `200 OK`
 
     ```
     https://ws.audioscrobbler.com/2.0/?method=geo.getTopArtists&country=Texas&limit=10&api_key=YOUR_API_KEY&format=json
