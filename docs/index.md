@@ -1,31 +1,31 @@
-# Introduction
+# Introdução
 
-This is a community initiative by members of the last.fm Discord to create better documentation for the last.fm API. Anyone is welcome to join and help create better documentation.
+Esta é uma iniciativa comunitária de membros do Discord do Last.fm para criar uma documentação melhor para a API do Last.fm. Todas as pessoas são bem-vindas para participar e ajudar a aprimorar a documentação. Esta tradução é mantida pela comunidade e não é oficial.
 
-## What makes this better then the official documentation?
+## O que torna esta documentação melhor que a documentação oficial?
 
-There are multiple reasons we're doing this:
+Há vários motivos para este projeto:
 
-- The official docs often have outdated examples, and they're all in XML
-- Examples with parameters and showing what objects to expect are easier to work with
-- The API often has weird behaviour that we feel should be documented so developers don't have to figure that out themselves
-- Error responses are often inconsistent and don't match the docs. It would save developers time if they are well documented
-- Documentation should be open source so anyone can fix errors if they find them
+- A documentação oficial frequentemente contém exemplos desatualizados, e todos estão em XML.
+- Exemplos com parâmetros e indicações dos objetos esperados são mais fáceis de usar.
+- A API muitas vezes tem comportamentos inesperados que, na nossa opinião, devem ser documentados para que desenvolvedores não precisem descobri-los por conta própria.
+- As respostas de erro frequentemente são inconsistentes e não correspondem à documentação. Documentá-las ajuda a economizar tempo dos desenvolvedores.
+- A documentação deve ser de código aberto, para que qualquer pessoa possa corrigir erros que encontrar.
 
-## Sounds great! How can I contribute?
+## Parece ótimo! Como posso contribuir?
 
-You can check out the docs [here](https://github.com/lastfm-docs/api-docs/tree/master/docs). 
+Você pode consultar a documentação [aqui](https://github.com/lastfm-docs/api-docs/tree/master/docs).
 
-It's all in markdown, so easy to work with. Please follow the other pages in styling and objects.
+Todo o conteúdo está em Markdown, então é fácil de editar. Siga o estilo e os padrões de objetos das outras páginas.
 
-We use MkDocs with some extensions for extra markdown types. Some of the extensions are: [Tabbed](https://facelessuser.github.io/pymdown-extensions/extensions/tabbed/) and [Details (collapsible objects)](https://facelessuser.github.io/pymdown-extensions/extensions/details/)
+Usamos o MkDocs com algumas extensões para recursos adicionais de Markdown. Entre elas estão [Tabbed](https://facelessuser.github.io/pymdown-extensions/extensions/tabbed/) e [Details (blocos recolhíveis)](https://facelessuser.github.io/pymdown-extensions/extensions/details/).
 
-## Last.fm's API Terms of Service
+## Termos de Serviço da API do Last.fm
 
-Please carefully read [this](https://www.last.fm/api/tos) agreement  before using Last.fm's webservices, as it affects your legal rights and obligations. This agreement governs the way that you are permitted to access Last.fm data via the API. By accessing the API, You agree to accept and abide by the terms set out in the agreement in respect of your access to and use of the Last.fm data.
+Leia atentamente [este](https://www.last.fm/api/tos) contrato antes de usar os serviços web do Last.fm, pois ele afeta seus direitos e obrigações legais. O contrato rege a forma como você tem permissão para acessar os dados do Last.fm pela API. Ao acessar a API, você concorda em aceitar e cumprir os termos definidos no contrato em relação ao seu acesso e uso dos dados do Last.fm.
 
-!!! warning "Note"
-	- Please use an identifiable User-Agent header on all requests. This helps Last.fm's logging and reduces the risk of you getting banned.
-	- Be reasonable in your usage of the API and ensure you don't make an excessive number of calls as that can impact the reliability of the service to you and other users. Last.fm encourage best practice implementation, for example, if you're making a web application, try not to hit the API on page load. Your account may be suspended if your application is continuously making several calls per second or if you’re making excessive calls. See their [API Terms of Service](https://www.last.fm/api/tos) for more information on limits.
-	- If you are planning to use Last.fm's API for commercial purposes, please contact them via email at [partners@last.fm](mailto:partners@last.fm).
-	- Last.fm assume that you are using an RFC 3986-compliant HTTP client to access the web services. In particular, pay attention to your url encoding. This will not be an issue for 99% of developers.
+!!! warning "Observação"
+	- Use um cabeçalho User-Agent identificável em todas as solicitações. Isso ajuda nos registros do Last.fm e reduz o risco de sua conta ser bloqueada.
+	- Use a API de forma responsável e evite fazer um número excessivo de chamadas, pois isso pode afetar a confiabilidade do serviço para você e para outras pessoas. O Last.fm recomenda boas práticas de implementação; por exemplo, se você estiver criando uma aplicação web, evite chamar a API durante o carregamento de cada página. Sua conta poderá ser suspensa se a aplicação fizer continuamente várias chamadas por segundo ou chamadas excessivas. Consulte os [Termos de Serviço da API](https://www.last.fm/api/tos) para mais informações sobre os limites.
+	- Se pretende usar a API do Last.fm para fins comerciais, entre em contato pelo e-mail [partners@last.fm](mailto:partners@last.fm).
+	- O Last.fm pressupõe que você usa um cliente HTTP compatível com a RFC 3986 para acessar os serviços web. Em particular, preste atenção à codificação de URLs. Isso não será um problema para 99% dos desenvolvedores.
