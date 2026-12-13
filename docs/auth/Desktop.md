@@ -1,1 +1,1 @@
-This document describes how to allow your users to authenticate within your app without the requirement for a web application.
+Este documento descreve como permitir que seus usuários se autentiquem dentro do seu aplicativo sem a necessidade de uma aplicação web.

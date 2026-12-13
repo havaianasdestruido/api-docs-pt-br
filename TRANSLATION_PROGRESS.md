@@ -51,17 +51,17 @@ Preserve sempre (regra geral), independentemente do arquivo:
 | `docs/index.md` | Geral / Visão geral | 1 | traduzido |
 | `docs/bugs.md` | Referência geral (comportamentos conhecidos) | 1 | traduzido |
 | `docs/codes.md` | Referência geral (códigos de erro) | 1 | traduzido |
-| `docs/auth/Desktop.md` | Autenticação | 2 | pendente |
-| `docs/auth/getSession.md` | Autenticação | 2 | pendente |
-| `docs/auth/getToken.md` | Autenticação | 2 | pendente |
-| `docs/auth/signature.md` | Autenticação | 2 | pendente |
-| `docs/album/getInfo.md` | Álbum | 2 | pendente |
-| `docs/album/getTags.md` | Álbum | 2 | pendente |
-| `docs/album/getTopTags.md` | Álbum | 2 | pendente |
-| `docs/album/search.md` | Álbum | 2 | pendente |
-| `docs/library/getArtists.md` | Biblioteca | 2 | pendente |
-| `docs/geo/getTopArtists.md` | Geográfico | 2 | pendente |
-| `docs/geo/getTopTracks.md` | Geográfico | 2 | pendente |
+| `docs/auth/Desktop.md` | Autenticação | 2 | verificado |
+| `docs/auth/getSession.md` | Autenticação | 2 | verificado |
+| `docs/auth/getToken.md` | Autenticação | 2 | verificado |
+| `docs/auth/signature.md` | Autenticação | 2 | verificado |
+| `docs/album/getInfo.md` | Álbum | 2 | verificado |
+| `docs/album/getTags.md` | Álbum | 2 | verificado |
+| `docs/album/getTopTags.md` | Álbum | 2 | verificado |
+| `docs/album/search.md` | Álbum | 2 | verificado |
+| `docs/library/getArtists.md` | Biblioteca | 2 | verificado |
+| `docs/geo/getTopArtists.md` | Geográfico | 2 | verificado |
+| `docs/geo/getTopTracks.md` | Geográfico | 2 | verificado |
 | `docs/artist/getCorrection.md` | Artista | 3 | pendente |
 | `docs/artist/getInfo.md` | Artista | 3 | pendente |
 | `docs/artist/getSimilar.md` | Artista | 3 | pendente |
@@ -102,14 +102,41 @@ Preserve sempre (regra geral), independentemente do arquivo:
 
 ## Progresso por etapa
 
-- **Etapa 1 (atual):** README.md, mkdocs.yml, docs/index.md, docs/bugs.md, docs/codes.md — traduzidos.
-- **Etapa 2 (próxima):** Lote 2 (auth, album, library, geo).
-- **Etapa 3:** Lote 3 (artist, chart).
+- **Etapa 1:** README.md, mkdocs.yml, docs/index.md, docs/bugs.md, docs/codes.md — traduzidos.
+- **Etapa 2 (atual):** Lote 2 (auth, album, library, geo) — 11 arquivos traduzidos e verificados.
+- **Etapa 3 (próxima):** Lote 3 (artist, chart).
 - **Etapa 4:** Lote 4 (track, tag).
 - **Etapa 5:** Lote 5 (user) + revisão global de todos os lotes.
+
+## Terminologia adotada (usar nos próximos lotes)
+
+| Original | pt-BR |
+|----------|-------|
+| `## Parameters` | `## Parâmetros` |
+| Table header `Method / Type / Default / Required / Description` | `Parâmetro / Tipo / Padrão / Obrigatório / Descrição` |
+| `## Responses` / `Errors:` | `## Respostas` / `Erros:` |
+| `## Attributes` | `## Atributos` |
+| `## Examples` | `## Exemplos` |
+| `??? note "Example response"` | `??? note "Exemplo de resposta"` |
+| `??? warning "Example response of X that doesnt exist"` | `??? warning "Exemplo de resposta de X que não existe"` |
+| `No authentication required.` | `Não requer autenticação.` |
+| `A Last.fm API key.` | `Uma chave de API do Last.fm.` |
+| `A Last.fm method signature, see [signature](signature.md)` | `Uma assinatura de método do Last.fm; veja [signature](signature.md)` |
+| `The number of results to fetch per page.` | `O número de resultados a obter por página.` |
+| `The page number to fetch.` | `O número da página a obter.` |
+| `\* Required unless you are using a MusicBrainz ID for the album.` | `\* Obrigatório, a menos que você esteja usando um MusicBrainz ID para o álbum.` |
+| `This API call returns 200 OK HTTP status codes even when the response contains an error.` | `Esta chamada de API retorna códigos de status HTTP 200 OK mesmo quando a resposta contém um erro.` |
 
 ## Notas de validação
 
 - A compilação é feita com MkDocs (`mkdocs build` / `mkdocs serve`).
 - Nenhuma alteração deve quebrar a navegação, os blocos de código, os links ou a estrutura da API documentada.
 - Antes de marcar um arquivo como `verificado`, ele deve ser relido e comparado com o original quanto a identificadores preservados.
+
+### Observações do Lote 2
+
+- `docs/auth/getSession.md` está **vazio no repositório original** (0 bytes, também upstream). Nada havia a traduzir; foi mantido vazio para permanecer fiel ao original.
+- `docs/auth/Desktop.md` contém apenas uma frase no original; foi traduzida integralmente.
+- Em `docs/geo/getTopArtists.md` e `docs/geo/getTopTracks.md`, a tabela do bloco "Exemplo de resposta" estava indentada com **tabs**, o que quebrava a renderização dentro do admonition `??? note`. As linhas da tabela foram reindentadas com 4 espaços (mesma profundidade do restante do bloco). O conteúdo dos blocos de código não foi alterado.
+- Todos os blocos de código (JSON/XML/URLs/código C#) foram comparados byte a byte com o original e estão idênticos.
+- Verificação executada: `mkdocs build` sem erros; nenhuma frase em inglês permanece fora de blocos de código, exceto identificadores técnicos (`from`, `to`, `format`, `api_key`, `api_sig`, etc.).

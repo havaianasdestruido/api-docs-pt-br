@@ -1,40 +1,40 @@
-Get the tags applied by an individual user to an album on Last.fm.
+Obtém as tags aplicadas por um usuário individual a um álbum no Last.fm.
 
-No authentication required.
+Não requer autenticação.
 
-## Parameters
-| Method | Type | Default | Required | Description 
+## Parâmetros
+| Parâmetro | Tipo | Padrão | Obrigatório | Descrição 
 | ------ | ---- | ------- | -------- | -----------
-| `artist` | [string][string] | `none` | :white_check_mark: \* | The artist which's album should be fetched.
-| `album` | [string][string] | `none` | :white_check_mark: \* | The album that should be fetched.
-| `mbid` | [string][string] | `none` | :negative_squared_cross_mark: | The album's MusicBrainz ID.
-| `autocorrect` | [number][number] | 0 | :negative_squared_cross_mark: | Automatically corrects any mistakes in the artist's name.
-| `user` | [string][string] | `none` | :negative_squared_cross_mark: | If not in authenticated mode, this field should be provided with the user that should be looked up.
-| `api_key` | [key][key] | `none` | :white_check_mark: | A Last.fm API key.
+| `artist` | [string][string] | `none` | :white_check_mark: \* | O artista cujo álbum deve ser obtido.
+| `album` | [string][string] | `none` | :white_check_mark: \* | O álbum que deve ser obtido.
+| `mbid` | [string][string] | `none` | :negative_squared_cross_mark: | O MusicBrainz ID do álbum.
+| `autocorrect` | [number][number] | 0 | :negative_squared_cross_mark: | Corrige automaticamente quaisquer erros no nome do artista.
+| `user` | [string][string] | `none` | :negative_squared_cross_mark: | Se não estiver no modo autenticado, este campo deve conter o usuário que deve ser consultado.
+| `api_key` | [key][key] | `none` | :white_check_mark: | Uma chave de API do Last.fm.
 
-\* Required unless you are using a MusicBrainz ID for the album.
+\* Obrigatório, a menos que você esteja usando um MusicBrainz ID para o álbum.
 
-## Responses
-Errors:
+## Respostas
+Erros:
 
-- 6 : Invalid parameters - Your request is missing a required parameter
-- 8 : Operation failed - Something else went wrong
-- 9 : Invalid session key - Please re-authenticate
-- 10 : Invalid API key - You must be granted a valid key by last.fm
-- 11 : Service Offline - This service is temporarily offline. Try again later.
-- 13 : Invalid method signature supplied
-- 16 : There was a temporary error processing your request. Please try again
-- 26 : Suspended API key - Access for your account has been suspended, please contact Last.fm
-- 29 : Rate limit exceeded - Your IP has made too many requests in a short period
+- 6 : Parâmetros inválidos - Sua requisição não tem um parâmetro obrigatório
+- 8 : Operação falhou - Algo mais deu errado
+- 9 : Chave de sessão inválida - Autentique-se novamente
+- 10 : Chave de API inválida - Você precisa receber uma chave válida do last.fm
+- 11 : Serviço offline - Este serviço está temporariamente offline. Tente novamente mais tarde.
+- 13 : Assinatura de método inválida fornecida
+- 16 : Ocorreu um erro temporário ao processar sua requisição. Tente novamente
+- 26 : Chave de API suspensa - O acesso da sua conta foi suspenso; entre em contato com o Last.fm
+- 29 : Limite de requisições excedido - Seu IP fez muitas requisições em um curto período
 
 !!! Warning
-    This API call returns 200 OK HTTP status codes even when the response contains an error.
+    Esta chamada de API retorna códigos de status HTTP 200 OK mesmo quando a resposta contém um erro.
     
-## Examples
+## Exemplos
 
-??? note "Example response"
+??? note "Exemplo de resposta"
 
-    | Parameter | Value         |
+    | Parâmetro | Valor         |
     | --------- | ------------- |
     | artist    | Metallica     |
     | album     | Metallica     |
@@ -66,7 +66,7 @@ Errors:
 
     ```
 
-??? warning "Example response of an artist/album that doesnt exist"
+??? warning "Exemplo de resposta de um artista/álbum que não existe"
     HTTP status: `200 OK`
 
     ```
@@ -80,7 +80,7 @@ Errors:
     }
     ```
     
-??? warning "Example response of an user that doesnt exist"
+??? warning "Exemplo de resposta de um usuário que não existe"
     HTTP status: `200 OK`
 
     ```
